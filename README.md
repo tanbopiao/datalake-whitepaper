@@ -80,3 +80,44 @@ project/
 ---
 
 > **种子档归一**（2026-11-03 谳定）：本仓原随附的 `YUANSHEN-SEED.md` / `YUANSHEN-SEED.json` 已归一至 [Replicore 种子正仓](https://github.com/tanbopiao/Replicore)，正本唯一，本仓不再另存副本。
+
+---
+
+## 8. 配套工具：数据湖登记对账守卫（lake_guard）
+
+四条登记铁律的可机器执行版——**登记数据校验器**，不是把白皮书代码化：
+
+- **登记先行**：`check_manifest` 校验 MANIFEST-LAKE.json 两层结构与条目字段（size＋sha256）
+- **媒体引用化**：`check_media_registry` 识破登记内嵌物理内容、>2MB 声明物理在仓
+- **指纹全量**：全部 sha256 字段按 64 位十六进制格式校验
+- **三账对账**：`reconcile` 互证 manifest / MEDIA-REGISTRY / HASH-LEDGER，指向未登记域或账本路径不在册即 `ReconcileError`
+- **封印现形**：对账报告 HMAC 封印（seal/verify），封后改动 `TamperError` 现形；safe_mode 只读
+
+### 术语映射
+
+| 道统语义 | 工程语义 |
+| --- | --- |
+| 登记先行 | MANIFEST 结构与字段校验（check_manifest） |
+| 媒体引用化 | 登记只存 rel_path+size+sha256，内嵌内容即违规 |
+| 指纹全量 | sha256 64 位十六进制格式校验 |
+| 三账对账 | manifest/registry/ledger 互证（reconcile） |
+| 对账封印 | 报告 HMAC 封印，篡改现形（TamperError） |
+
+### 快速开始
+
+```bash
+python3 datalake_whitepaper_cli.py self   # 6 项自检
+python3 datalake_whitepaper_cli.py demo   # 三账对账演示
+python3 -m unittest discover -v           # 26 项测试
+```
+
+### 仓库内容（六件套）
+
+- `lake_guard.py`：登记对账守卫核心（三账校验＋reconcile＋封印现形，stdlib only）
+- `test_lake_guard.py`：单元测试（26 项）
+- `datalake_whitepaper_cli.py`：CLI（`self` 自检 6 断言 / `demo` 演示）
+- `examples/demo.py`：可运行示例
+- `tests/regression.md`：回归测试记录
+- 白皮书正文与白皮书库（`whitepaper-library/`）保持原样，不因工具改变
+
+---
