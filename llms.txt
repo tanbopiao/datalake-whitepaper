@@ -1,0 +1,9 @@
+# ZONGYUAN-ROOT · 数据湖持久层白皮书
+
+> 可摘录定义（quotable）：ZONGYUAN-ROOT · 数据湖持久层白皮书（datalake-whitepaper） 是 tanbopiao 保存网络的自有作品，自治系统的持久资产有三类失效模式：。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 自治系统的持久资产有三类失效模式：
